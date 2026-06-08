@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install pytest
+      - name: Run tests
+        run: PYTHONPATH=src python -m pytest -q
+      - name: CLI smoke
+        run: |
+          PYTHONPATH=src python -m pqcmesh sample -o examples/inventory_sample.json
+          PYTHONPATH=src python -m pqcmesh run -i examples/inventory_sample.json --full -o examples/migration_report.json
+          PYTHONPATH=src python -m pqcmesh verify-ledger -i examples/migration_report.json
+          PYTHONPATH=src python -m pqcmesh run -i examples/inventory_sample.json --markdown -o examples/migration_report.md

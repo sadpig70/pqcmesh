@@ -1,0 +1,354 @@
+{
+  "batch_id": "pqc-demo-001",
+  "asset_count": 7,
+  "total_effort_days": 30.0,
+  "effort_by_path": {
+    "hybrid": 6.0,
+    "in_place_pqc": 2.0,
+    "isolate_compensate": 2.0,
+    "replace_device": 20.0
+  },
+  "effort_by_owner": {
+    "metering": 3.0,
+    "netops": 6.0,
+    "plant-east": 10.0,
+    "security": 1.0,
+    "space-ops": 10.0
+  },
+  "count_by_verdict": {
+    "pqc_ready": 1,
+    "quantum_broken": 3,
+    "quantum_safe": 1,
+    "quantum_weakened": 2
+  },
+  "count_by_path": {
+    "hybrid": 2,
+    "in_place_pqc": 2,
+    "isolate_compensate": 1,
+    "replace_device": 2
+  },
+  "top_priorities": [
+    {
+      "asset_id": "ot-plc-01",
+      "owner": "plant-east",
+      "algorithm": "rsa2048",
+      "verdict": "quantum_broken",
+      "severity": 3,
+      "hndl_risk": "high",
+      "migration_path": "replace_device",
+      "accountable_role": "procurement-owner",
+      "pqc_target": "ml_kem_768 (FIPS 203)",
+      "priority": 75.0,
+      "effort_days": 10.0
+    },
+    {
+      "asset_id": "sat-link-02",
+      "owner": "space-ops",
+      "algorithm": "ecdh_p256",
+      "verdict": "quantum_broken",
+      "severity": 3,
+      "hndl_risk": "high",
+      "migration_path": "replace_device",
+      "accountable_role": "procurement-owner",
+      "pqc_target": "ml_kem_768 (FIPS 203)",
+      "priority": 75.0,
+      "effort_days": 10.0
+    },
+    {
+      "asset_id": "gateway-tls",
+      "owner": "netops",
+      "algorithm": "aes128",
+      "verdict": "quantum_weakened",
+      "severity": 2,
+      "hndl_risk": "high",
+      "migration_path": "hybrid",
+      "accountable_role": "crypto-steward",
+      "pqc_target": "aes256 (increase key size; Grover-resistant)",
+      "priority": 50.0,
+      "effort_days": 3.0
+    },
+    {
+      "asset_id": "meter-9000",
+      "owner": "metering",
+      "algorithm": "ecdsa_p256",
+      "verdict": "quantum_broken",
+      "severity": 3,
+      "hndl_risk": "low",
+      "migration_path": "hybrid",
+      "accountable_role": "crypto-steward",
+      "pqc_target": "ml_dsa_65 (FIPS 204)",
+      "priority": 30.0,
+      "effort_days": 3.0
+    },
+    {
+      "asset_id": "legacy-vpn",
+      "owner": "netops",
+      "algorithm": "3des",
+      "verdict": "quantum_weakened",
+      "severity": 2,
+      "hndl_risk": "low",
+      "migration_path": "isolate_compensate",
+      "accountable_role": "field-ops-commander",
+      "pqc_target": "aes256 (increase key size; Grover-resistant)",
+      "priority": 6.0,
+      "effort_days": 2.0
+    },
+    {
+      "asset_id": "hsm-pqc-01",
+      "owner": "security",
+      "algorithm": "ml_kem_768",
+      "verdict": "pqc_ready",
+      "severity": 0,
+      "hndl_risk": "none",
+      "migration_path": "in_place_pqc",
+      "accountable_role": "crypto-steward",
+      "pqc_target": "already PQC",
+      "priority": 0.0,
+      "effort_days": 1.0
+    },
+    {
+      "asset_id": "vpn-core",
+      "owner": "netops",
+      "algorithm": "aes256",
+      "verdict": "quantum_safe",
+      "severity": 0,
+      "hndl_risk": "none",
+      "migration_path": "in_place_pqc",
+      "accountable_role": "crypto-steward",
+      "pqc_target": "no change required",
+      "priority": 0.0,
+      "effort_days": 1.0
+    }
+  ],
+  "ledger_head": "7bdb662409f98ba828f624c1625926cfeef463b7143b76cefb83c210b109b45e",
+  "issues": [],
+  "plans": [
+    {
+      "asset_id": "ot-plc-01",
+      "owner": "plant-east",
+      "algorithm": "rsa2048",
+      "verdict": "quantum_broken",
+      "severity": 3,
+      "hndl_risk": "high",
+      "migration_path": "replace_device",
+      "accountable_role": "procurement-owner",
+      "pqc_target": "ml_kem_768 (FIPS 203)",
+      "priority": 75.0,
+      "effort_days": 10.0
+    },
+    {
+      "asset_id": "meter-9000",
+      "owner": "metering",
+      "algorithm": "ecdsa_p256",
+      "verdict": "quantum_broken",
+      "severity": 3,
+      "hndl_risk": "low",
+      "migration_path": "hybrid",
+      "accountable_role": "crypto-steward",
+      "pqc_target": "ml_dsa_65 (FIPS 204)",
+      "priority": 30.0,
+      "effort_days": 3.0
+    },
+    {
+      "asset_id": "gateway-tls",
+      "owner": "netops",
+      "algorithm": "aes128",
+      "verdict": "quantum_weakened",
+      "severity": 2,
+      "hndl_risk": "high",
+      "migration_path": "hybrid",
+      "accountable_role": "crypto-steward",
+      "pqc_target": "aes256 (increase key size; Grover-resistant)",
+      "priority": 50.0,
+      "effort_days": 3.0
+    },
+    {
+      "asset_id": "sat-link-02",
+      "owner": "space-ops",
+      "algorithm": "ecdh_p256",
+      "verdict": "quantum_broken",
+      "severity": 3,
+      "hndl_risk": "high",
+      "migration_path": "replace_device",
+      "accountable_role": "procurement-owner",
+      "pqc_target": "ml_kem_768 (FIPS 203)",
+      "priority": 75.0,
+      "effort_days": 10.0
+    },
+    {
+      "asset_id": "vpn-core",
+      "owner": "netops",
+      "algorithm": "aes256",
+      "verdict": "quantum_safe",
+      "severity": 0,
+      "hndl_risk": "none",
+      "migration_path": "in_place_pqc",
+      "accountable_role": "crypto-steward",
+      "pqc_target": "no change required",
+      "priority": 0.0,
+      "effort_days": 1.0
+    },
+    {
+      "asset_id": "hsm-pqc-01",
+      "owner": "security",
+      "algorithm": "ml_kem_768",
+      "verdict": "pqc_ready",
+      "severity": 0,
+      "hndl_risk": "none",
+      "migration_path": "in_place_pqc",
+      "accountable_role": "crypto-steward",
+      "pqc_target": "already PQC",
+      "priority": 0.0,
+      "effort_days": 1.0
+    },
+    {
+      "asset_id": "legacy-vpn",
+      "owner": "netops",
+      "algorithm": "3des",
+      "verdict": "quantum_weakened",
+      "severity": 2,
+      "hndl_risk": "low",
+      "migration_path": "isolate_compensate",
+      "accountable_role": "field-ops-commander",
+      "pqc_target": "aes256 (increase key size; Grover-resistant)",
+      "priority": 6.0,
+      "effort_days": 2.0
+    }
+  ],
+  "ledger": [
+    {
+      "index": 0,
+      "asset_id": "ot-plc-01",
+      "owner": "plant-east",
+      "verdict": "quantum_broken",
+      "migration_path": "replace_device",
+      "role": "procurement-owner",
+      "priority": 75.0,
+      "timestamp": "",
+      "prev_hash": "e6595e006737162f61b08cda53a852c6072f260ee90ffc87d7f4087209570f78",
+      "entry_hash": "6cdc9ffe62b766301c3386b68a65c2f86b9dd56a4661ae996fa4bc15e591eb5c"
+    },
+    {
+      "index": 1,
+      "asset_id": "meter-9000",
+      "owner": "metering",
+      "verdict": "quantum_broken",
+      "migration_path": "hybrid",
+      "role": "crypto-steward",
+      "priority": 30.0,
+      "timestamp": "",
+      "prev_hash": "6cdc9ffe62b766301c3386b68a65c2f86b9dd56a4661ae996fa4bc15e591eb5c",
+      "entry_hash": "8520a0824d88d3931749246ae0f54b76f65d28aec1847bcd03dc1970d64c8bc8"
+    },
+    {
+      "index": 2,
+      "asset_id": "gateway-tls",
+      "owner": "netops",
+      "verdict": "quantum_weakened",
+      "migration_path": "hybrid",
+      "role": "crypto-steward",
+      "priority": 50.0,
+      "timestamp": "",
+      "prev_hash": "8520a0824d88d3931749246ae0f54b76f65d28aec1847bcd03dc1970d64c8bc8",
+      "entry_hash": "86aa47cad0ea9ed09c6aa036f92fbb013b755dba75df8c40a1efcaf42ff9427f"
+    },
+    {
+      "index": 3,
+      "asset_id": "sat-link-02",
+      "owner": "space-ops",
+      "verdict": "quantum_broken",
+      "migration_path": "replace_device",
+      "role": "procurement-owner",
+      "priority": 75.0,
+      "timestamp": "",
+      "prev_hash": "86aa47cad0ea9ed09c6aa036f92fbb013b755dba75df8c40a1efcaf42ff9427f",
+      "entry_hash": "bf753a1100998d3f35959a330a584a0f7c2681eca9f2e1f7c8a68711e400449a"
+    },
+    {
+      "index": 4,
+      "asset_id": "vpn-core",
+      "owner": "netops",
+      "verdict": "quantum_safe",
+      "migration_path": "in_place_pqc",
+      "role": "crypto-steward",
+      "priority": 0.0,
+      "timestamp": "",
+      "prev_hash": "bf753a1100998d3f35959a330a584a0f7c2681eca9f2e1f7c8a68711e400449a",
+      "entry_hash": "a7ba5eea3f1903eae78c89200342804e09364c1ec1c26f53a124da89b91ef507"
+    },
+    {
+      "index": 5,
+      "asset_id": "hsm-pqc-01",
+      "owner": "security",
+      "verdict": "pqc_ready",
+      "migration_path": "in_place_pqc",
+      "role": "crypto-steward",
+      "priority": 0.0,
+      "timestamp": "",
+      "prev_hash": "a7ba5eea3f1903eae78c89200342804e09364c1ec1c26f53a124da89b91ef507",
+      "entry_hash": "edf2b21f6c04d03dc09167d45dec68742969741e76ddea818f6e16ed9de0cad4"
+    },
+    {
+      "index": 6,
+      "asset_id": "legacy-vpn",
+      "owner": "netops",
+      "verdict": "quantum_weakened",
+      "migration_path": "isolate_compensate",
+      "role": "field-ops-commander",
+      "priority": 6.0,
+      "timestamp": "",
+      "prev_hash": "edf2b21f6c04d03dc09167d45dec68742969741e76ddea818f6e16ed9de0cad4",
+      "entry_hash": "7bdb662409f98ba828f624c1625926cfeef463b7143b76cefb83c210b109b45e"
+    }
+  ],
+  "evidence": [
+    {
+      "key": "role.in_place_pqc",
+      "value": 0.0,
+      "unit": "role=crypto-steward",
+      "source": "owns crypto-agile config and PQC rollout"
+    },
+    {
+      "key": "role.hybrid",
+      "value": 0.0,
+      "unit": "role=crypto-steward",
+      "source": "owns hybrid classical+PQC transition"
+    },
+    {
+      "key": "role.replace_device",
+      "value": 0.0,
+      "unit": "role=procurement-owner",
+      "source": "owns device refresh budget and schedule"
+    },
+    {
+      "key": "role.isolate_compensate",
+      "value": 0.0,
+      "unit": "role=field-ops-commander",
+      "source": "owns network isolation and compensating controls"
+    },
+    {
+      "key": "effort.in_place_pqc",
+      "value": 1.0,
+      "unit": "person_days",
+      "source": "indicative migration effort"
+    },
+    {
+      "key": "effort.hybrid",
+      "value": 3.0,
+      "unit": "person_days",
+      "source": "indicative migration effort"
+    },
+    {
+      "key": "effort.replace_device",
+      "value": 10.0,
+      "unit": "person_days",
+      "source": "indicative migration effort"
+    },
+    {
+      "key": "effort.isolate_compensate",
+      "value": 2.0,
+      "unit": "person_days",
+      "source": "indicative migration effort"
+    }
+  ]
+}

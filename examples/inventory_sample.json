@@ -1,0 +1,103 @@
+{
+  "batch_id": "pqc-demo-001",
+  "assets": [
+    {
+      "asset_id": "ot-plc-01",
+      "source": "cmdb_like",
+      "owner": "plant-east",
+      "device_class": "ot",
+      "algorithm": "rsa2048",
+      "purpose": "key_exchange",
+      "device_lifetime_years": 20,
+      "data_lifetime_years": 15,
+      "crypto_agile": false,
+      "firmware_updatable": false,
+      "timestamp": "2026-06-09T09:00:00Z"
+    },
+    {
+      "asset_id": "meter-9000",
+      "source": "cmdb_like",
+      "owner": "metering",
+      "device_class": "meter",
+      "algorithm": "ecdsa_p256",
+      "purpose": "signature",
+      "device_lifetime_years": 15,
+      "data_lifetime_years": 2,
+      "crypto_agile": false,
+      "firmware_updatable": true,
+      "timestamp": "2026-06-09T09:00:01Z"
+    },
+    {
+      "asset_id": "gateway-tls",
+      "source": "cryptoscan_like",
+      "owner": "netops",
+      "device_class": "gateway",
+      "primitive": "aes",
+      "keysize": 128,
+      "purpose": "confidentiality",
+      "device_lifetime_years": 6,
+      "data_lifetime_years": 12,
+      "crypto_agile": true,
+      "firmware_updatable": true,
+      "timestamp": "2026-06-09T09:00:02Z"
+    },
+    {
+      "asset_id": "sat-link-02",
+      "source": "sbom_like",
+      "owner": "space-ops",
+      "device_class": "satellite",
+      "component": {
+        "algorithm": "ecdh_p256"
+      },
+      "purpose": "key_exchange",
+      "device_lifetime_years": 25,
+      "data_lifetime_years": 25,
+      "crypto_agile": false,
+      "firmware_updatable": false,
+      "timestamp": "2026-06-09T09:00:03Z"
+    },
+    {
+      "asset_id": "vpn-core",
+      "source": "cryptoscan_like",
+      "owner": "netops",
+      "device_class": "gateway",
+      "primitive": "aes",
+      "keysize": 256,
+      "purpose": "confidentiality",
+      "device_lifetime_years": 6,
+      "data_lifetime_years": 6,
+      "crypto_agile": true,
+      "firmware_updatable": true,
+      "timestamp": "2026-06-09T09:00:04Z"
+    },
+    {
+      "asset_id": "hsm-pqc-01",
+      "source": "cmdb_like",
+      "owner": "security",
+      "device_class": "hsm",
+      "algorithm": "ml_kem_768",
+      "purpose": "key_exchange",
+      "device_lifetime_years": 8,
+      "data_lifetime_years": 8,
+      "crypto_agile": true,
+      "firmware_updatable": true,
+      "timestamp": "2026-06-09T09:00:05Z"
+    },
+    {
+      "asset_id": "legacy-vpn",
+      "source": "cmdb_like",
+      "owner": "netops",
+      "device_class": "gateway",
+      "algorithm": "3des",
+      "purpose": "confidentiality",
+      "device_lifetime_years": 2,
+      "data_lifetime_years": 3,
+      "crypto_agile": false,
+      "firmware_updatable": false,
+      "timestamp": "2026-06-09T09:00:06Z"
+    }
+  ],
+  "metadata": {
+    "schema_version": "pqcmesh.batch.v0.1"
+  }
+}
